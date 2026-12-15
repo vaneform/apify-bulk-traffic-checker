@@ -2,7 +2,7 @@
 FROM apify/actor-node:22 AS builder
 
 COPY package*.json ./
-RUN npm ci
+RUN npm ci --include=dev
 
 COPY tsconfig.json ./
 COPY src ./src
