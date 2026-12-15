@@ -1,0 +1,48 @@
+{
+  "title": "Bulk Website Traffic & Domain Analytics Input",
+  "description": "Check monthly website traffic, site category, top countries, and 3-month history for up to 50,000 domains.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Domains",
+      "type": "array",
+      "description": "List of domains or URLs to check (up to 50,000 per run). Entries are trimmed, lowercased, stripped of http(s)://, paths, and leading www., deduplicated in order, and processed in batches of up to 100.",
+      "editor": "stringList",
+      "minItems": 1,
+      "maxItems": 50000,
+      "items": {
+        "type": "string"
+      },
+      "prefill": [
+        "example.com",
+        "github.com",
+        "openai.com"
+      ]
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum number of concurrent batch requests sent to the Vaneform Bulk Traffic API (1–4).",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 4
+    },
+    "retryFailedTail": {
+      "title": "Retry Unfinished Tail Items",
+      "type": "boolean",
+      "description": "Automatically retry unfinished domains when a batch reaches the 45-second deadline or encounters transient upstream errors (up to 2 retry rounds).",
+      "default": true
+    },
+    "vaneformApiKey": {
+      "title": "Vaneform API Key (Optional)",
+      "type": "string",
+      "description": "Optional Vaneform Bulk Traffic API key (vf_live_...). When omitted, the Actor uses the VANEFORM_BULK_API_KEY environment secret configured on the Actor.",
+      "editor": "textfield",
+      "isSecret": true
+    }
+  },
+  "required": [
+    "domains"
+  ]
+}

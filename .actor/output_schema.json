@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Bulk Website Traffic & Domain Analytics Output",
+  "description": "Spreadsheet-ready website traffic dataset in JSON and CSV formats.",
+  "type": "object",
+  "properties": {
+    "resultsJson": {
+      "type": "string",
+      "title": "Domain Traffic Results (JSON)",
+      "description": "Full dataset of per-domain traffic analytics in JSON format.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json&clean=true"
+    },
+    "resultsCsv": {
+      "type": "string",
+      "title": "Domain Traffic Results (CSV)",
+      "description": "Spreadsheet-ready export of per-domain traffic analytics in CSV format.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=csv&clean=true"
+    }
+  }
+}

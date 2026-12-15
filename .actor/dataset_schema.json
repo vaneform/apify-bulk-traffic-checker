@@ -1,0 +1,115 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "requested_domain": {
+        "type": "string",
+        "title": "Requested Domain"
+      },
+      "normalized_domain": {
+        "type": ["string", "null"],
+        "title": "Normalized Domain"
+      },
+      "status": {
+        "type": "string",
+        "title": "Status"
+      },
+      "status_reason": {
+        "type": ["string", "null"],
+        "title": "Status Reason"
+      },
+      "as_of_month": {
+        "type": ["string", "null"],
+        "title": "As-Of Month"
+      },
+      "global_visits": {
+        "type": ["integer", "null"],
+        "title": "Global Monthly Visits"
+      },
+      "is_small": {
+        "type": ["boolean", "null"],
+        "title": "Below Reporting Threshold"
+      },
+      "category": {
+        "type": ["string", "null"],
+        "title": "Category"
+      },
+      "top_country_1": {
+        "type": ["string", "null"],
+        "title": "Top Country"
+      },
+      "top_country_1_share_pct": {
+        "type": ["number", "null"],
+        "title": "Top Country Share (%)"
+      },
+      "top_countries": {
+        "type": "array",
+        "title": "Top Countries"
+      },
+      "recent_months": {
+        "type": "object",
+        "title": "Recent Months"
+      },
+      "credits_charged": {
+        "type": "integer",
+        "title": "Vaneform Credits Charged"
+      },
+      "error_reason": {
+        "type": ["string", "null"],
+        "title": "Error Reason"
+      }
+    },
+    "required": [
+      "requested_domain",
+      "normalized_domain",
+      "status",
+      "status_reason",
+      "as_of_month",
+      "global_visits",
+      "is_small",
+      "category",
+      "top_country_1",
+      "top_country_1_share_pct",
+      "top_countries",
+      "recent_months",
+      "credits_charged",
+      "error_reason"
+    ]
+  },
+  "views": {
+    "overview": {
+      "title": "Traffic Overview",
+      "transformation": {
+        "fields": [
+          "normalized_domain",
+          "status",
+          "as_of_month",
+          "global_visits",
+          "is_small",
+          "category",
+          "top_country_1",
+          "top_country_1_share_pct",
+          "credits_charged",
+          "error_reason"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "normalized_domain": { "label": "Domain" },
+          "status": { "label": "Status" },
+          "as_of_month": { "label": "Month" },
+          "global_visits": { "label": "Global Visits", "format": "number" },
+          "is_small": { "label": "Small Site" },
+          "category": { "label": "Category" },
+          "top_country_1": { "label": "Top Country" },
+          "top_country_1_share_pct": { "label": "Top Country %", "format": "number" },
+          "credits_charged": { "label": "Credits", "format": "number" },
+          "error_reason": { "label": "Error" }
+        }
+      }
+    }
+  }
+}

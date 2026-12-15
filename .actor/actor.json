@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "vaneform-bulk-traffic-checker",
+  "title": "Bulk Website Traffic & Domain Analytics",
+  "description": "Retrieve monthly website traffic estimates, top countries, site category, and 3-month history for up to 50,000 domains in a single run via the Vaneform Bulk Traffic API.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}
