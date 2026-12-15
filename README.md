@@ -1,8 +1,17 @@
-# Bulk Website Traffic & Domain Analytics
+# Bulk Website Traffic Checker & Domain Analytics API
 
-Retrieve monthly website traffic estimates, site categories, top traffic countries, and 3-month historical visit trends for **up to 50,000 domains in a single run** using the [Vaneform Bulk Traffic API](https://vaneform.com/bulk-api).
+Check **monthly website traffic estimates**, **global visits**, **site categories**, **top traffic countries**, and **3-month historical visit trends** for **up to 50,000 domains in a single run**—powered by the [Vaneform Bulk Traffic API](https://vaneform.com/bulk-api).
 
-Designed for SEO teams, lead enrichment pipelines, M&A screening, and market intelligence workflows that need clean, spreadsheet-ready domain metrics without brittle browser scraping.
+Built as a fast, no-browser **website traffic checker API** for SEO teams, lead enrichment pipelines, domain investors, M&A screening, and AI agent workflows that need clean, spreadsheet-ready domain traffic data at **$1.50 per 1,000 domains** without brittle scraping.
+
+---
+
+## Use Cases
+
+- **SEO & Competitor Traffic Research:** Benchmark competitor monthly visits, seasonal momentum, and top geo markets at scale.
+- **Lead Enrichment & Outbound Qualification:** Score thousands of B2B/SaaS prospect domains by estimated monthly traffic before routing to sales.
+- **Domain Valuation & M&A Screening:** Filter expiring domains, marketplace listings, or acquisition targets by traffic scale and primary category.
+- **Automation & AI Agent Workflows:** Pipe clean CSV/JSON traffic metrics into n8n, Make, Zapier, Google Sheets, BigQuery, or [Vaneform's hosted MCP server](https://vaneform.com/mcp).
 
 ---
 
@@ -100,12 +109,12 @@ small-niche-site.example.com,small-niche-site.example.com,no_data,below_threshol
 
 ### Apify Store Pay-Per-Event (PPE)
 
-- **Recommended Apify Store pricing:** **~$2.00–$2.50 per 1,000 domains** (`$0.002`–`$0.0025` per `domain-checked` event).
-- Only non-error domains billed by the upstream batch (`status !== "error" && credits_charged > 0`) trigger a `domain-checked` charge. Same-month deduplicated lookups and failed lookups cost `0` events.
+- **Apify Store price:** **$1.50 per 1,000 domains** (`$0.0015` per `domain-checked` event) — less than half the typical cost of legacy SEO traffic scrapers.
+- Only non-error domains billed by the upstream batch (`status !== "error" && credits_charged > 0`) trigger a `domain-checked` charge. Same-month deduplicated repeats and failed lookups cost `0` events.
 
 ### Calling Vaneform Directly (From $0.35 / 1k Domains)
 
-Running high-volume enrichment pipelines or want direct REST API access with your own key? Get dedicated Bulk Traffic API packs directly at **[https://vaneform.com/bulk-api](https://vaneform.com/bulk-api)** starting at **$0.35 / 1k domains**:
+Running high-volume enrichment pipelines or want direct REST / MCP access with non-expiring credits? Get dedicated Bulk Traffic API packs directly at **[https://vaneform.com/bulk-api](https://vaneform.com/bulk-api)** starting at **$0.35 / 1k domains**:
 
 | Pack | Domains | Price | Cost / 1k Domains | Concurrency |
 | --- | --- | --- | --- | --- |
@@ -116,7 +125,25 @@ Running high-volume enrichment pipelines or want direct REST API access with you
 
 ---
 
-## Support & Docs
+## Frequently Asked Questions
 
-- Vaneform Bulk Traffic API Docs: [https://vaneform.com/docs/api](https://vaneform.com/docs/api)
-- Bulk Credit Packs: [https://vaneform.com/bulk-api](https://vaneform.com/bulk-api)
+**How many domains can I check per run?**
+Up to **50,000 domains** per run. Domains are automatically normalized (stripping `http://`, `https://`, paths, and leading `www.`), deduplicated, and processed in batches of 100.
+
+**What happens if I check the same domain twice in the same month?**
+Same-month repeats are automatically deduplicated (`deduplicated: true`, `credits_charged: 0`), so you are not billed twice for the same domain in the same UTC calendar month.
+
+**Why is `global_visits` sometimes `null` with `below_threshold`?**
+Domains whose monthly traffic falls below the measurable threshold return `status: "no_data"`, `status_reason: "below_threshold"`, and `global_visits: null` rather than fabricating a guess or conflating small sites with zero traffic.
+
+**Can I connect Vaneform directly to AI agents, n8n, or my backend?**
+Yes. Use the [Vaneform REST API & OpenAPI docs](https://vaneform.com/docs/api), [Bulk Traffic API packs](https://vaneform.com/bulk-api), or the hosted Streamable HTTP MCP endpoint at [`https://vaneform.com/mcp`](https://vaneform.com/mcp).
+
+---
+
+## Support & Official Links
+
+- **Vaneform Homepage:** [https://vaneform.com](https://vaneform.com)
+- **Bulk Traffic API Packs (from $0.35/1k):** [https://vaneform.com/bulk-api](https://vaneform.com/bulk-api)
+- **API Documentation & OpenAPI:** [https://vaneform.com/docs/api](https://vaneform.com/docs/api)
+- **Hosted MCP Server & Agent Skill:** [https://vaneform.com/mcp](https://vaneform.com/mcp) · [https://vaneform.com/skill.md](https://vaneform.com/skill.md)

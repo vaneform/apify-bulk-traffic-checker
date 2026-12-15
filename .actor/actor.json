@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "vaneform-bulk-traffic-checker",
-  "title": "Bulk Website Traffic & Domain Analytics",
-  "description": "Retrieve monthly website traffic estimates, top countries, site category, and 3-month history for up to 50,000 domains in a single run via the Vaneform Bulk Traffic API.",
+  "title": "Bulk Website Traffic Checker & Domain Analytics API",
+  "description": "Check monthly website traffic, global visits, top countries, category, and 3-month trends for up to 50,000 domains in bulk. Fast Website Traffic Checker API with CSV/JSON export, automatic deduplication, and $1.50/1k pricing.",
   "version": "1.0",
   "buildTag": "latest",
   "minMemoryMbytes": 256,

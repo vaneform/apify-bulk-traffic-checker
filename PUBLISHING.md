@@ -69,7 +69,7 @@ The `.actor/pay_per_event.json` file serves as the repository blueprint for PPE 
    - **Event name:** `domain-checked`
    - **Event title:** `Domain checked`
    - **Event description:** `Charged once per non-error domain billed by the Vaneform Bulk Traffic API. Failed lookups and deduplicated repeats are not charged.`
-   - **Price per event:** **`$0.002` to `$0.0025` USD** (**$2.00–$2.50 per 1,000 domains**).
+   - **Price per event:** **`$0.0015` USD** (**$1.50 per 1,000 domains**).
 4. Set `domain-checked` as the **Primary event**.
 5. Do **not** attach an automatic `apify-default-dataset-item` charge—the Actor explicitly calls `Actor.charge({ eventName: 'domain-checked', count })` only for rows where `status !== 'error' && credits_charged > 0`.
 
@@ -79,7 +79,7 @@ The `.actor/pay_per_event.json` file serves as the repository blueprint for PPE 
 
 Before submitting for Apify Store review:
 
-- **Title:** `Bulk Website Traffic & Domain Analytics`
+- **Title:** `Bulk Website Traffic Checker & Domain Analytics API`
 - **Name:** `vaneform-bulk-traffic-checker`
 - **Category:** `SEO & Marketing` / `Business` / `Analytics`
 - **Compliance check:** Confirm zero mention of third-party trademarks in the title, description, tags, README, schemas, or code.

@@ -2,6 +2,6 @@
   "domain-checked": {
     "eventTitle": "Domain checked",
     "eventDescription": "Charged once per non-error domain billed by the Vaneform Bulk Traffic API. Failed lookups and deduplicated repeats are not charged.",
-    "eventPriceUsd": 0.002
+    "eventPriceUsd": 0.0015
   }
 }
